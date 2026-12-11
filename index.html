@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NIF Interim Filler</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>NIF Interim Filler</h1>
+    <p class="sub">Fills the empty cells of the NIF Interim sheet from Learner + Marks data. Runs entirely in your browser: no file is uploaded anywhere.</p>
+  </header>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="card" id="step1">
+      <h2><span class="num">1</span> NIF Interim workbook</h2>
+      <label class="file">
+        <input type="file" id="nifFile" accept=".xlsx">
+        <span>Choose NIF_Interim.xlsx</span>
+      </label>
+      <div id="nifInfo" class="muted"></div>
+      <div class="row">
+        <label for="sheetSelect">Sheet to fill</label>
+        <select id="sheetSelect" disabled></select>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="card" id="step2">
+      <h2><span class="num">2</span> Program</h2>
+      <div class="row">
+        <label for="programSelect">Program</label>
+        <select id="programSelect"></select>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="card" id="step3">
+      <h2><span class="num">3</span> Learner + Marks data</h2>
+      <p class="muted">Pick the program folder (e.g. <code>bVoc FD</code>) that contains <code>Sem 1</code> … <code>Sem 8</code> folders. Inside each Sem, the Learner and Marks files can be in a normal folder and a <b>Remaining</b> folder (e.g. <code>Learner/</code>, <code>Learner/Remaining/</code>, <code>Marks/</code>, <code>Marks/Marks Template Remaining/</code>) – either or both. A .zip of the folder also works.</p>
+      <div class="pick">
+        <label class="file">
+          <input type="file" id="folderInput" webkitdirectory directory multiple>
+          <span>Choose folder</span>
+        </label>
+        <span class="or">or</span>
+        <label class="file">
+          <input type="file" id="zipInput" accept=".zip">
+          <span>Choose .zip</span>
+        </label>
+      </div>
+      <div id="filesInfo"></div>
+
+      <div id="semBox" hidden>
+        <h3>Semesters to fill</h3>
+        <div class="quick">
+          <button type="button" data-mode="all">All</button>
+          <button type="button" data-mode="odd">Odd only</button>
+          <button type="button" data-mode="even">Even only</button>
+          <button type="button" data-mode="none">None</button>
+        </div>
+        <div id="semChips" class="chips"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="card" id="step4">
+      <h2><span class="num">4</span> Check and download</h2>
+      <div class="actions">
+        <button type="button" id="previewBtn" class="primary" disabled>Preview changes</button>
+        <button type="button" id="downloadBtn" class="primary" disabled>Download filled NIF</button>
+        <button type="button" id="newStudentsBtn" disabled>Download new students file</button>
+      </div>
+      <div id="status" class="status" role="status"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+
+  <footer class="muted">
+    Students who have data but no row for that sem in the chosen sheet are not added to the NIF; use "Download new students file" to get them in a separate workbook with the same columns (Academic Session left empty).
+    Only empty cells are written. A cell that already has a value or formula is never changed. All other sheets, colours and formatting are kept as they are.
+  </footer>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/xlsxPatch.js"></script>
+  <script src="js/pipeline.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

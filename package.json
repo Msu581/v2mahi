@@ -1,0 +1,22 @@
+{
+  "name": "nif-interim-filler",
+  "version": "1.0.0",
+  "description": "Fill the NIF Interim sheet from Learner + Marks data (static site for GitHub Pages)",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test:e2e": "node --test tests/e2e/*.test.js",
+    "test:all": "node --test tests/unit/*.test.js tests/integration/*.test.js tests/e2e/*.test.js",
+    "test:real": "node --test tests/integration/realData.test.js tests/e2e/browser.test.js",
+    "vendor": "node -e \"const fs=require('fs');fs.copyFileSync('node_modules/xlsx/dist/xlsx.full.min.js','vendor/xlsx.full.min.js');fs.copyFileSync('node_modules/jszip/dist/jszip.min.js','vendor/jszip.min.js')\""
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@xmldom/xmldom": "^0.8.10",
+    "jszip": "^3.10.1",
+    "playwright-core": "^1.63.0",
+    "xlsx": "^0.18.5"
+  },
+  "private": true
+}
